@@ -1,0 +1,6 @@
+{
+  "name": "ABIR MOVIES",
+  "description": "Premium cross-platform movie and TV streaming app for Android mobile, tablet, and Android TV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

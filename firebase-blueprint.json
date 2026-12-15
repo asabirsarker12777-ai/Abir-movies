@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and streaming preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in profile and settings."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile avatar URL."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "Preferred audio/subtitle language code."
+        },
+        "defaultQuality": {
+          "type": "string",
+          "enum": ["AUTO", "1080P", "720P", "480P"],
+          "description": "Default video playback quality."
+        },
+        "subtitlesEnabled": {
+          "type": "boolean",
+          "description": "Whether subtitles are enabled by default."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "preferredLanguage",
+        "defaultQuality",
+        "subtitlesEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "Movie or TV series saved to a user's watchlist or favorites.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "subjectType": {
+          "type": "string",
+          "enum": ["MOVIE", "TV_SERIES", "ANIME"],
+          "description": "Media category."
+        },
+        "title": {
+          "type": "string",
+          "description": "Media title."
+        },
+        "posterUrl": {
+          "type": "string",
+          "description": "Poster image URL."
+        },
+        "backdropUrl": {
+          "type": "string",
+          "description": "Backdrop image URL."
+        },
+        "releaseYear": {
+          "type": "string",
+          "description": "Release year string."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Media rating from 0 to 10."
+        },
+        "genre": {
+          "type": "string",
+          "description": "Comma-separated genres."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether marked as favorite."
+        },
+        "inWatchlist": {
+          "type": "boolean",
+          "description": "Whether saved in Watchlist / My List."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "subjectType",
+        "title",
+        "posterUrl",
+        "backdropUrl",
+        "releaseYear",
+        "rating",
+        "genre",
+        "favorite",
+        "inWatchlist",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WatchProgressItem": {
+      "title": "WatchProgressItem",
+      "description": "Playback resume state and watch history entry for movies and episodes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Media subject identifier."
+        },
+        "subjectType": {
+          "type": "string",
+          "enum": ["MOVIE", "TV_SERIES", "ANIME"],
+          "description": "Media category."
+        },
+        "title": {
+          "type": "string",
+          "description": "Movie or series title."
+        },
+        "posterUrl": {
+          "type": "string",
+          "description": "Poster artwork URL."
+        },
+        "backdropUrl": {
+          "type": "string",
+          "description": "Backdrop artwork URL."
+        },
+        "seasonNumber": {
+          "type": "integer",
+          "description": "Season number (0 for movies)."
+        },
+        "episodeNumber": {
+          "type": "integer",
+          "description": "Episode number (0 for movies)."
+        },
+        "episodeTitle": {
+          "type": "string",
+          "description": "Episode title if TV series."
+        },
+        "positionMs": {
+          "type": "integer",
+          "description": "Playback position in milliseconds."
+        },
+        "durationMs": {
+          "type": "integer",
+          "description": "Total duration in milliseconds."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether playback reached completion."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "subjectId",
+        "subjectType",
+        "title",
+        "posterUrl",
+        "backdropUrl",
+        "seasonNumber",
+        "episodeNumber",
+        "episodeTitle",
+        "positionMs",
+        "durationMs",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SearchHistoryEntry": {
+      "title": "SearchHistoryEntry",
+      "description": "Recent search query stored per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "queryText": {
+          "type": "string",
+          "description": "Search query string."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "queryText",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document isolated to the authenticated owner."
+    },
+    "/users/{userId}/watchlist/{subjectId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User watchlist and favorites subcollection."
+    },
+    "/users/{userId}/watchHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/WatchProgressItem" },
+      "description": "User continue-watching and watch history subcollection."
+    },
+    "/users/{userId}/searchHistory/{queryId}": {
+      "schema": { "$ref": "#/entities/SearchHistoryEntry" },
+      "description": "User search history subcollection."
+    }
+  }
+}
